@@ -87,8 +87,8 @@ function Navbar() {
   return (
     <header className="navbar">
       <div className="nav-inner">
-        <Link to="/" className="logo notranslate" translate="no" aria-label="Seven Seven Dakar, accueil">
-          SEVEN <span>SEVEN</span> DAKAR
+        <Link to="/" className="logo-link notranslate" translate="no" aria-label="Seven Seven Dakar, accueil">
+          <img src="/images/logo-seven-seven.png" alt="Seven Seven Dakar" className="logo-img" style={{ height: 56, width: 'auto', display: 'block' }} />
         </Link>
         <nav className="desktop-nav" aria-label="Navigation principale">
           {links.map(([to, label]) => (
@@ -116,7 +116,7 @@ function Navbar() {
       </div>
       <div className={`mobile-menu ${open ? 'is-open' : ''}`}>
         <div className="mobile-menu-top">
-          <span className="logo notranslate" translate="no">SEVEN <span>SEVEN</span> DAKAR</span>
+          <img src="/images/logo-seven-seven.png" alt="Seven Seven Dakar" className="logo-img" style={{ height: 56, width: 'auto', display: 'block' }} />
           <button onClick={() => setOpen(false)} aria-label="Fermer le menu"><X /></button>
         </div>
         <nav>
@@ -138,12 +138,13 @@ function Footer() {
     <footer className="footer">
       <div className="footer-main container">
         <div className="footer-brand">
+          <img src="/images/logo-seven-seven.png" alt="Seven Seven Dakar" className="logo-img logo-img-footer" style={{ height: 110, width: 'auto', display: 'block', marginBottom: 16 }} />
           <div className="logo notranslate" translate="no">SEVEN <span>SEVEN</span> DAKAR</div>
           <p><T>{copy("Le feu, la table, la nuit. Une expérience d'exception à Dakar.", 'Fire, table, night. An exceptional experience in Dakar.')}</T></p>
         </div>
         <div>
           <p className="footer-label"><T>{copy('Horaires', 'Opening hours')}</T></p>
-          <p><Clock3 size={16} /><T>{copy('Lundi — Dimanche', 'Monday — Sunday')}</T><br /><span>12h00 — 02h00</span></p>
+          <p><Clock3 size={16} /><T>{copy('Mercredi — Dimanche', 'Wednesday — Sunday')}</T><br /><span>18h00 — 02h00</span></p>
         </div>
         <div>
           <p className="footer-label"><T>{copy('Nous trouver', 'Find us')}</T></p>
