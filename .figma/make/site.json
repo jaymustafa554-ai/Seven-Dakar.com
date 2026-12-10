@@ -1,0 +1,10 @@
+{
+  "description": "Explore Seven Seven, Dakar’s premium steakhouse, with bilingual menus, dining and event details, and easy table reservations or private event inquiries.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
