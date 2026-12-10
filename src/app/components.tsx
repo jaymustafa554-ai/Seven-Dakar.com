@@ -88,7 +88,7 @@ function Navbar() {
     <header className="navbar">
       <div className="nav-inner">
         <Link to="/" className="logo notranslate" translate="no" aria-label="Seven Seven Dakar, accueil">
-          SEVEN <span>SEVEN</span>
+          SEVEN <span>SEVEN</span> DAKAR
         </Link>
         <nav className="desktop-nav" aria-label="Navigation principale">
           {links.map(([to, label]) => (
@@ -116,7 +116,7 @@ function Navbar() {
       </div>
       <div className={`mobile-menu ${open ? 'is-open' : ''}`}>
         <div className="mobile-menu-top">
-          <span className="logo notranslate" translate="no">SEVEN <span>SEVEN</span></span>
+          <span className="logo notranslate" translate="no">SEVEN <span>SEVEN</span> DAKAR</span>
           <button onClick={() => setOpen(false)} aria-label="Fermer le menu"><X /></button>
         </div>
         <nav>
@@ -138,7 +138,7 @@ function Footer() {
     <footer className="footer">
       <div className="footer-main container">
         <div className="footer-brand">
-          <div className="logo notranslate" translate="no">SEVEN <span>SEVEN</span></div>
+          <div className="logo notranslate" translate="no">SEVEN <span>SEVEN</span> DAKAR</div>
           <p><T>{copy("Le feu, la table, la nuit. Une expérience d'exception à Dakar.", 'Fire, table, night. An exceptional experience in Dakar.')}</T></p>
         </div>
         <div>
