@@ -87,7 +87,7 @@ function Navbar() {
   return (
     <header className="navbar">
       <div className="nav-inner">
-        <Link to="/" className="logo" aria-label="Seven Seven, accueil">
+        <Link to="/" className="logo notranslate" translate="no" aria-label="Seven Seven Dakar, accueil">
           SEVEN <span>SEVEN</span>
         </Link>
         <nav className="desktop-nav" aria-label="Navigation principale">
@@ -99,7 +99,8 @@ function Navbar() {
         </nav>
         <div className="nav-actions">
           <button
-            className="lang-switch"
+            className="lang-switch notranslate"
+            translate="no"
             onClick={() => setLang(lang === 'fr' ? 'en' : 'fr')}
             aria-label="Changer de langue"
           >
@@ -115,7 +116,7 @@ function Navbar() {
       </div>
       <div className={`mobile-menu ${open ? 'is-open' : ''}`}>
         <div className="mobile-menu-top">
-          <span className="logo">SEVEN <span>SEVEN</span></span>
+          <span className="logo notranslate" translate="no">SEVEN <span>SEVEN</span></span>
           <button onClick={() => setOpen(false)} aria-label="Fermer le menu"><X /></button>
         </div>
         <nav>
@@ -137,7 +138,7 @@ function Footer() {
     <footer className="footer">
       <div className="footer-main container">
         <div className="footer-brand">
-          <div className="logo">SEVEN <span>SEVEN</span></div>
+          <div className="logo notranslate" translate="no">SEVEN <span>SEVEN</span></div>
           <p><T>{copy("Le feu, la table, la nuit. Une expérience d'exception à Dakar.", 'Fire, table, night. An exceptional experience in Dakar.')}</T></p>
         </div>
         <div>
@@ -160,7 +161,7 @@ function Footer() {
         </div>
       </div>
       <div className="footer-bottom container">
-        <span>© {new Date().getFullYear()} Seven Seven Dakar</span>
+        <span className="notranslate" translate="no">© {new Date().getFullYear()} Seven Seven Dakar</span>
         <span><T>{copy('Maquette de démonstration non officielle — design par Studio Make', 'Unofficial demo concept — design by Studio Make')}</T></span>
       </div>
     </footer>
