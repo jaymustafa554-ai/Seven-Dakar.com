@@ -139,7 +139,7 @@ export function HomePage() {
         </div>
         <div className="hero-facts container">
           <div><span>01</span><p>Route de Ngor<small>Almadies, Dakar</small></p></div>
-          <div><span>02</span><p><T>{copy('Mer — Dim', 'Wed — Sun')}</T><small>18h — 02h</small></p></div>
+          <div><span>02</span><p><T>{copy('Lun — Dim', 'Wed — Sun')}</T><small>12h — 02h</small></p></div>
           <div><span>03</span><p>DJ résident<small><T>{copy('Le week-end', 'Every weekend')}</T></small></p></div>
         </div>
       </section>
@@ -315,7 +315,7 @@ export function ReservePage() {
     <section className="booking-page">
       <div className="booking-visual" style={{ backgroundImage: `linear-gradient(0deg, rgba(11,10,9,.9), rgba(11,10,9,.1)), url(${images.room})` }}>
         <div><p className="eyebrow"><T>{copy('Votre soirée commence ici', 'Your evening starts here')}</T></p><h1><T>{copy('Réserver une ', 'Book a ')}</T><em>table.</em></h1></div>
-        <div className="booking-info"><p><T>{copy('Mercredi — Dimanche', 'Wednesday — Sunday')}</T><strong>18h00 — 02h00</strong></p><p>Route de Ngor<strong>Almadies, Dakar</strong></p></div>
+        <div className="booking-info"><p><T>{copy('Lundi — Dimanche', Monday — Sunday')}</T><strong>12h00 — 02h00</strong></p><p>Route de Ngor<strong>Almadies, Dakar</strong></p></div>
       </div>
       <div className="booking-form-wrap">
         {done ? <Confirmation title={copy('Votre table est presque réservée.', 'Your table is almost booked.')} text={copy(`Table pour ${summary.people} personne(s) le ${summary.date} à ${summary.time} — confirmation par WhatsApp.`, `Table for ${summary.people} guest(s) on ${summary.date} at ${summary.time} — confirmation via WhatsApp.`)} /> : (
