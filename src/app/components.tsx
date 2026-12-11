@@ -165,7 +165,7 @@ function Footer() {
         </div>
         <div>
           <p className="footer-label"><T>{copy('Horaires', 'Opening hours')}</T></p>
-          <p><Clock3 size={16} /><T>{copy('Mercredi — Dimanche', 'Wednesday — Sunday')}</T><br /><span>18h00 — 02h00</span></p>
+          <p><Clock3 size={16} /><T>{copy('Lundi — Dimanche', 'Monday — Sunday')}</T><br /><span>12h00 — 02h00</span></p>
         </div>
         <div>
           <p className="footer-label"><T>{copy('Nous trouver', 'Find us')}</T></p>
