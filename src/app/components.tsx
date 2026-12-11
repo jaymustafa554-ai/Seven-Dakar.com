@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 
 type Lang = 'fr' | 'en'
@@ -77,6 +78,14 @@ function Navbar() {
     setOpen(false)
   }, [location.pathname])
 
+  // Bloque le défilement de la page quand le menu mobile est ouvert
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
+
   const links = [
     ['/', copy('Accueil', 'Home')],
     ['/carte', copy('La Carte', 'Menu')],
@@ -114,7 +123,17 @@ function Navbar() {
           </button>
         </div>
       </div>
-      <div className={`mobile-menu ${open ? 'is-open' : ''}`}>
+      {createPortal(
+      <div
+        className={`mobile-menu ${open ? 'is-open' : ''}`}
+        style={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: 9999,
+          background: '#0B0A09',
+          overflowY: 'auto',
+        }}
+      >
         <div className="mobile-menu-top">
           <img src="/images/logo-seven-seven.png" alt="Seven Seven Dakar" className="logo-img" style={{ height: 56, width: 'auto', display: 'block' }} />
           <button onClick={() => setOpen(false)} aria-label="Fermer le menu"><X /></button>
@@ -128,7 +147,9 @@ function Navbar() {
         </nav>
         <Button to="/reserver"><T>{copy('Réserver une table', 'Book a table')}</T></Button>
         <p>Route de Ngor · Almadies, Dakar</p>
-      </div>
+      </div>,
+      document.body,
+      )}
     </header>
   )
 }
