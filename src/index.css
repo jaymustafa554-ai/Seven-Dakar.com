@@ -321,3 +321,16 @@ textarea.form-control { padding-block: 13px; min-height: 90px; resize: vertical;
 .socials a { width: 37px; height: 37px; margin: 0; justify-content: center; border: 1px solid var(--border); border-radius: 50%; }
 .socials svg { width: 15px; }
 .footer-bottom { margin-top: 60px; padding-top: 20px; display: flex; justify-content: space-between; border-top: 1px solid #1e1b18; color: #5f574f; font-size: 8px; letter-spacing: .04em; text-transform: uppercase; }
+
+/* ---------------------------------------------------------------------------
+   Hero d'accueil : téléphone uniquement (l'ordinateur n'est pas concerné)
+   La photo couvre toute la hauteur du hero, cadrée sur le steak et les flammes,
+   avec un dégradé sombre pour que le texte reste lisible.
+   --------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .hero-bg {
+    background:
+      linear-gradient(180deg, rgba(5,4,3,.88) 0%, rgba(5,4,3,.62) 42%, rgba(5,4,3,.35) 68%, rgba(5,4,3,.96) 100%),
+      url('/images/hero-tomahawk.png') 70% center / cover no-repeat;
+  }
+}
