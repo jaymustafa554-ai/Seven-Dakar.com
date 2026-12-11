@@ -108,7 +108,7 @@ export function HomePage() {
       <section className="section container">
         <SectionTitle eyebrow={<T>{copy('En images', 'In pictures')}</T>} title={<><T>{copy("L'expérience ", 'The Seven ')}</T><em>Seven</em></>} />
         <div className="gallery-grid">
-          {['/images/experience-1.jpg', '/images/experience-2.jpg', '/images/experience-3.jpg', '/images/experience-4.jpg', images.terrace].map((img, i) => <img src={img} alt="" key={img} className={`gallery-${i + 1}`} />)}
+          {['/images/experience-1.jpg', '/images/experience-2.jpg', '/images/experience-3.jpg', '/images/experience-4.jpg', '/images/experience-5.jpg'].map((img, i) => <img src={img} alt="" key={img} className={`gallery-${i + 1}`} />)}
         </div>
       </section>
       <FinalCta />
