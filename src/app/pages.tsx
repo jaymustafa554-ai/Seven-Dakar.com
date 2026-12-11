@@ -13,7 +13,7 @@ import {
   UtensilsCrossed,
   Users,
 } from 'lucide-react'
-import { useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { Button, SectionTitle, T, copy, useLanguage } from './components'
 import { images, menuCategories } from './data'
@@ -26,6 +26,92 @@ const FeatureCard = ({ icon: Icon, title, text }: { icon: typeof Beef; title: Re
     <span className="card-index">07</span>
   </article>
 )
+
+function useMediaQuery(query: string) {
+  const [matches, setMatches] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const update = () => setMatches(mq.matches)
+    update()
+    mq.addEventListener('change', update)
+    return () => mq.removeEventListener('change', update)
+  }, [query])
+  return matches
+}
+
+// Écrit --p (de -1 à 1) sur l'élément selon sa position à l'écran : sert au défilement décalé
+function useScrollProgress<T extends HTMLElement>() {
+  const ref = useRef<T>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const rect = el.getBoundingClientRect()
+      const half = window.innerHeight / 2
+      const p = (half - (rect.top + rect.height / 2)) / (half + rect.height / 2)
+      el.style.setProperty('--p', Math.max(-1, Math.min(1, p)).toFixed(3))
+    }
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
+    const listen = () => { window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll) }
+    const unlisten = () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll) }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { listen(); update() } else { unlisten() }
+    }, { rootMargin: '250px 0px' })
+    observer.observe(el)
+    return () => { observer.disconnect(); unlisten(); if (frame) cancelAnimationFrame(frame) }
+  }, [])
+  return ref
+}
+
+const experiencePhotos = [
+  { src: '/images/experience-1.jpg', ratio: '4 / 5', pos: '50% 45%' },
+  { src: '/images/experience-2.jpg', ratio: '3 / 4', pos: '50% 38%' },
+  { src: '/images/experience-3.jpg', ratio: '3 / 4', pos: '50% 40%' },
+  { src: '/images/experience-4.jpg', ratio: '3 / 4', pos: '50% 62%' },
+  { src: '/images/experience-5.jpg', ratio: '4 / 3', pos: '50% 50%' },
+  { src: '/images/experience-6.jpg', ratio: '3 / 4', pos: '50% 50%' },
+]
+
+// Galerie : les colonnes montent et descendent en sens opposés pendant le défilement
+function ParallaxGallery() {
+  const ref = useScrollProgress<HTMLDivElement>()
+  const mobile = useMediaQuery('(max-width: 640px)')
+  const columns = mobile ? [[0, 2, 5], [1, 3, 4]] : [[0, 3], [1, 4], [2, 5]]
+  return (
+    <div className="px-gallery" ref={ref}>
+      {columns.map((column, c) => (
+        <div className="px-col" key={c}>
+          {column.map((n) => (
+            <div className="px-photo" key={n} style={{ aspectRatio: experiencePhotos[n].ratio }}>
+              <img src={experiencePhotos[n].src} alt="" loading="lazy" style={{ objectPosition: experiencePhotos[n].pos }} />
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+type StripItem = number | ReturnType<typeof copy>
+const stripA: StripItem[] = [0, copy('Live cooking', 'Live cooking'), 3, copy('Cocktails', 'Cocktails'), 5, copy('Terrasse', 'Terrace')]
+const stripB: StripItem[] = [copy('Tomahawk', 'Tomahawk'), 2, copy('DJ résident', 'Resident DJ'), 4, copy('Wagyu', 'Wagyu'), 1, copy('Dakar', 'Dakar')]
+
+// Deux bandes qui défilent vers la gauche et vers la droite pendant le scroll
+function ParallaxStrips() {
+  const ref = useScrollProgress<HTMLElement>()
+  const { lang } = useLanguage()
+  const row = (items: StripItem[], key: string) => [...items, ...items].map((item, i) => typeof item === 'number'
+    ? <div className="px-card" key={`${key}${i}`}><img src={experiencePhotos[item].src} alt="" loading="lazy" style={{ objectPosition: experiencePhotos[item].pos }} /></div>
+    : <span className="px-word" key={`${key}${i}`}>{item[lang]}</span>)
+  return (
+    <section className="px-strips" ref={ref} aria-hidden="true">
+      <div className="px-track px-a">{row(stripA, 'a')}</div>
+      <div className="px-track px-b">{row(stripB, 'b')}</div>
+    </section>
+  )
+}
 
 export function HomePage() {
   const { lang } = useLanguage()
@@ -68,6 +154,8 @@ export function HomePage() {
         </div>
       </section>
 
+      <ParallaxStrips />
+
       <section className="section signatures-section">
         <div className="container">
           <div className="section-heading-row">
@@ -107,9 +195,7 @@ export function HomePage() {
 
       <section className="section container">
         <SectionTitle eyebrow={<T>{copy('En images', 'In pictures')}</T>} title={<><T>{copy("L'expérience ", 'The Seven ')}</T><em>Seven</em></>} />
-        <div className="gallery-grid">
-          {['/images/experience-1.jpg', '/images/experience-2.jpg', '/images/experience-3.jpg', '/images/experience-4.jpg', '/images/experience-5.jpg'].map((img, i) => <img src={img} alt="" key={img} className={`gallery-${i + 1}`} />)}
-        </div>
+        <ParallaxGallery />
       </section>
       <FinalCta />
     </>
