@@ -154,6 +154,20 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="why-strip">
+        <div className="container">
+          <p className="eyebrow"><T>{copy('Pourquoi Seven', 'Why Seven')}</T></p>
+          <ul className="why-list">
+            <li><T>{copy('Excellents cocktails', 'Excellent cocktails')}</T></li>
+            <li><T>{copy('Toit-terrasse', 'Rooftop terrace')}</T></li>
+            <li><T>{copy('Concerts & DJ', 'Live concerts & DJs')}</T></li>
+            <li><T>{copy('Desserts signature', 'Signature desserts')}</T></li>
+            <li><T>{copy('Ambiance haut de gamme', 'Upscale atmosphere')}</T></li>
+            <li><T>{copy('Ouvert tard', 'Open late')}</T></li>
+          </ul>
+        </div>
+      </section>
+
       <ParallaxStrips />
 
       <section className="section signatures-section">
@@ -356,13 +370,23 @@ export function ReservePage() {
               <label className="full"><span><T>{copy('Nom complet', 'Full name')}</T></span><input required name="name" className={selectClass} placeholder="Aminata Diop" /></label>
               <label><span><T>{copy('Téléphone', 'Phone')}</T></span><input required name="phone" type="tel" className={selectClass} placeholder="+221 77 000 00 00" /></label>
               <label><span><T>{copy('Nombre de personnes', 'Number of guests')}</T></span><select required name="people" className={selectClass}><option value="">—</option>{Array.from({ length: 12 }, (_, i) => <option key={i + 1}>{i + 1}</option>)}<option value="12+">12+ groupe</option></select></label>
-              <label><span><T>{copy('Date', 'Date')}</T></span><input required name="date" type="date" min={new Date().toISOString().split('T')[0]} className={selectClass} onChange={(e) => { const day = new Date(`${e.target.value}T12:00:00`).getDay(); setClosed(day === 1 || day === 2) }} />{closed && <small className="form-error"><T>{copy('Fermé le lundi et le mardi', 'Closed Monday and Tuesday')}</T></small>}</label>
+              <label><span><T>{copy('Date', 'Date')}</T></span><input required name="date" type="date" min={new Date().toISOString().split('T')[0]} className={selectClass} onChange={() => setClosed(false)} />{closed && <small className="form-error"><T>{copy('Fermé le lundi et le mardi', 'Closed Monday and Tuesday')}</T></small>}</label>
               <label><span><T>{copy('Heure', 'Time')}</T></span><select required name="time" className={selectClass}>{times.map((time) => <option key={time}>{time}</option>)}</select></label>
               <fieldset className="full"><legend><T>{copy('Votre espace', 'Your space')}</T></legend><div className="choice-buttons">{(['Salle', 'Terrasse'] as const).map((item) => <button type="button" key={item} onClick={() => setPlace(item)} className={place === item ? 'active' : ''}>{item === 'Salle' ? <UtensilsCrossed /> : <Sparkles />}{item}</button>)}</div></fieldset>
               <label className="full"><span><T>{copy('Demande particulière', 'Special request')}</T></span><textarea name="note" className={selectClass} placeholder={langPlaceholder('Anniversaire, allergie…', 'Birthday, allergy…')} /></label>
             </div>
             <button className="submit-button" type="submit" disabled={closed}><T>{copy('Confirmer la réservation', 'Confirm reservation')}</T><ChevronRight /></button>
             <p className="form-privacy"><T>{copy('Votre réservation sera confirmée par WhatsApp.', 'Your booking will be confirmed via WhatsApp.')}</T></p>
+            <div className="good-to-know">
+              <p className="footer-label"><T>{copy('Bon à savoir', 'Good to know')}</T></p>
+              <ul>
+              <li><T>{copy('Réservations acceptées', 'Bookings accepted')}</T></li>
+              <li><T>{copy('Groupes bienvenus', 'Groups welcome')}</T></li>
+              <li><T>{copy('Chaises hautes et menu enfant', 'High chairs and kids menu')}</T></li>
+              <li><T>{copy('Cartes bancaires et paiement mobile', 'Cards and mobile payment')}</T></li>
+              <li><T>{copy('Parking gratuit', 'Free parking')}</T></li>
+              </ul>
+            </div>
           </form>
         )}
       </div>
