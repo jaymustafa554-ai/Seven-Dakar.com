@@ -173,6 +173,7 @@ function Footer() {
           <a href="https://maps.google.com/?q=Route+de+Ngor+Almadies+Dakar" target="_blank" rel="noreferrer">
             <T>{copy('Itinéraire', 'Directions')}</T> <ArrowUpRight size={14} />
           </a>
+          <p className="footer-note"><T>{copy('Parking gratuit · Accessible en fauteuil roulant', 'Free parking · Wheelchair accessible')}</T></p>
         </div>
         <div>
           <p className="footer-label"><T>{copy('Suivez la flamme', 'Follow the flame')}</T></p>
@@ -184,7 +185,7 @@ function Footer() {
       </div>
       <div className="footer-bottom container">
         <span className="notranslate" translate="no">© {new Date().getFullYear()} Seven Seven Dakar</span>
-        <span><T>{copy('Maquette de démonstration non officielle — design par Studio Junior', 'Unofficial demo concept — design by Studio Junior')}</T></span>
+        <span><T>{copy('Maquette de démonstration non officielle — design par Studio Make', 'Unofficial demo concept — design by Studio Make')}</T></span>
       </div>
     </footer>
   )
