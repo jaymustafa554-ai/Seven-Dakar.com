@@ -184,7 +184,7 @@ function Footer() {
       </div>
       <div className="footer-bottom container">
         <span className="notranslate" translate="no">© {new Date().getFullYear()} Seven Seven Dakar</span>
-        <span><T>{copy('Maquette de démonstration non officielle — design par Studio Make', 'Unofficial demo concept — design by Studio Make')}</T></span>
+        <span><T>{copy('Maquette de démonstration non officielle — design par Studio Junior', 'Unofficial demo concept — design by Studio Junior')}</T></span>
       </div>
     </footer>
   )
