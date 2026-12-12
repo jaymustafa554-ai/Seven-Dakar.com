@@ -139,7 +139,7 @@ export function HomePage() {
         </div>
         <div className="hero-facts container">
           <div><span>01</span><p>Route de Ngor<small>Almadies, Dakar</small></p></div>
-          <div><span>02</span><p><T>{copy('Lun — Dim', 'Wed — Sun')}</T><small>12h — 02h</small></p></div>
+          <div><span>02</span><p><T>{copy('Mer — Dim', 'Wed — Sun')}</T><small>18h — 02h</small></p></div>
           <div><span>03</span><p>DJ résident<small><T>{copy('Le week-end', 'Every weekend')}</T></small></p></div>
         </div>
       </section>
@@ -215,10 +215,39 @@ function FinalCta() {
   )
 }
 
+// Carte : révèle les plats un par un (depuis la gauche, au ralenti) quand ils entrent à l'écran
+function useDishReveal(category: string) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const list = ref.current
+    if (!list) return undefined
+    const items = Array.from(list.querySelectorAll<HTMLElement>('.menu-item'))
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      items.forEach((el) => el.classList.add('is-in'))
+      return undefined
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+        .forEach((entry, k) => {
+          const el = entry.target as HTMLElement
+          el.style.setProperty('--d', `${Math.min(k, 5) * 0.3}s`)
+          el.classList.add('is-in')
+          observer.unobserve(el)
+        })
+    }, { threshold: 0.2 })
+    items.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [category])
+  return ref
+}
+
 export function MenuPage() {
   const [active, setActive] = useState('meats')
   const { lang } = useLanguage()
   const category = menuCategories.find((item) => item.id === active)!
+  const listRef = useDishReveal(active)
   return (
     <>
       <PageHero eyebrow={copy('Notre sélection', 'Our selection')} title={copy('La carte', 'The menu')} subtitle={copy('Ce soir, on partage.', 'Tonight, we share.')} />
@@ -226,9 +255,9 @@ export function MenuPage() {
         <div className="menu-tabs" role="tablist">
           {menuCategories.map((item) => <button key={item.id} onClick={() => setActive(item.id)} className={active === item.id ? 'active' : ''}>{item.label[lang]}</button>)}
         </div>
-        <div className="menu-list">
+        <div className="menu-list" ref={listRef}>
           {category.items.map(([name, description, badge, image]) => (
-            <article className="menu-item" key={name as string}>
+            <article className="menu-item reveal" key={name as string}>
               <img src={image as string} alt="" />
               <div className="menu-item-copy">
                 <div><h3>{name as string}</h3>{badge && <span className="badge">{badge as string}</span>}</div>
@@ -315,7 +344,7 @@ export function ReservePage() {
     <section className="booking-page">
       <div className="booking-visual" style={{ backgroundImage: `linear-gradient(0deg, rgba(11,10,9,.9), rgba(11,10,9,.1)), url(${images.room})` }}>
         <div><p className="eyebrow"><T>{copy('Votre soirée commence ici', 'Your evening starts here')}</T></p><h1><T>{copy('Réserver une ', 'Book a ')}</T><em>table.</em></h1></div>
-        <div className="booking-info"><p><T>{copy('Lundi — Dimanche', Monday — Sunday')}</T><strong>12h00 — 02h00</strong></p><p>Route de Ngor<strong>Almadies, Dakar</strong></p></div>
+        <div className="booking-info"><p><T>{copy('Mercredi — Dimanche', 'Wednesday — Sunday')}</T><strong>18h00 — 02h00</strong></p><p>Route de Ngor<strong>Almadies, Dakar</strong></p></div>
       </div>
       <div className="booking-form-wrap">
         {done ? <Confirmation title={copy('Votre table est presque réservée.', 'Your table is almost booked.')} text={copy(`Table pour ${summary.people} personne(s) le ${summary.date} à ${summary.time} — confirmation par WhatsApp.`, `Table for ${summary.people} guest(s) on ${summary.date} at ${summary.time} — confirmation via WhatsApp.`)} /> : (
