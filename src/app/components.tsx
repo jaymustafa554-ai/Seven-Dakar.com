@@ -177,7 +177,7 @@ function Footer() {
         <div>
           <p className="footer-label"><T>{copy('Suivez la flamme', 'Follow the flame')}</T></p>
           <div className="socials">
-            <a href="https://instagram.com/sevensevendakar/" aria-label="Instagram"><Camera /></a>
+            <a href="https://instagram.com/sevensevendakar" aria-label="Instagram"><Camera /></a>
             <a href="https://wa.me/" aria-label="WhatsApp"><MessageCircle /></a>
           </div>
         </div>
