@@ -398,3 +398,20 @@ textarea.form-control { padding-block: 13px; min-height: 90px; resize: vertical;
   .menu-item.reveal:not(.is-in) { opacity: 1; }
   .menu-item.reveal.is-in, .menu-item.reveal.is-in img { animation: none; }
 }
+
+/* ===== Pourquoi Seven / Bon à savoir / note pied de page ===== */
+.why-strip { padding: 70px 0 20px; }
+.why-list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.why-list li { padding: 20px 22px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--cream); font: 500 16px 'Playfair Display', serif; display: flex; align-items: center; gap: 14px; }
+.why-list li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex: none; }
+.good-to-know { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); }
+.good-to-know ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.good-to-know li { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 10px; }
+.good-to-know li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex: none; }
+.footer-note { margin-top: 10px; color: var(--muted); font-size: 12px; }
+@media (max-width: 900px) { .why-list { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .why-strip { padding: 50px 0 10px; }
+  .why-list { grid-template-columns: 1fr; gap: 8px; }
+  .why-list li { padding: 16px 18px; font-size: 15px; }
+}
