@@ -139,7 +139,7 @@ export function HomePage() {
         </div>
         <div className="hero-facts container">
           <div><span>01</span><p>Route de Ngor<small>Almadies, Dakar</small></p></div>
-          <div><span>02</span><p><T>{copy('Mer — Dim', 'Wed — Sun')}</T><small>18h — 02h</small></p></div>
+          <div><span>02</span><p><T>{copy('7j/7', '7 days a week')}</T><small><T>{copy('Midi & soir', 'Lunch & dinner')}</T></small></p></div>
           <div><span>03</span><p>DJ résident<small><T>{copy('Le week-end', 'Every weekend')}</T></small></p></div>
         </div>
       </section>
@@ -284,22 +284,24 @@ function PageHero({ eyebrow, title, subtitle, image }: { eyebrow: ReturnType<typ
 
 export function EventsPage() {
   const schedule = [
-    [copy('Mercredi', 'Wednesday'), copy('Dîner & cocktails', 'Dinner & cocktails'), copy('Une soirée feutrée pour prendre le temps.', 'An intimate evening made for taking your time.')],
-    [copy('Jeudi', 'Thursday'), copy('Live music au bar central', 'Live music at the central bar'), copy('Voix live, cocktails et lumière tamisée.', 'Live vocals, cocktails and low light.')],
-    [copy('Vendredi', 'Friday'), copy('DJ résident en terrasse', 'Resident DJ on the terrace'), copy('Le week-end commence au rythme de Dakar.', 'The weekend starts to the rhythm of Dakar.')],
-    [copy('Samedi', 'Saturday'), copy('Saturday Night', 'Saturday Night'), copy('Notre nuit iconique. Réservation conseillée.', 'Our iconic night. Booking recommended.')],
-    [copy('Dimanche', 'Sunday'), copy('Sunday chill', 'Sunday chill'), copy('Grillades, sons doux et dernière soirée de la semaine.', 'Grill, mellow sounds and one last night out.')],
+    [copy('Lundi', 'Monday'), copy('Dîner & cocktails', 'Dinner & cocktails'), copy('Une soirée calme pour bien commencer la semaine.', 'A quiet evening to start the week well.'), copy('Midi 12h–16h · Soir 19h–00h', 'Lunch 12–4pm · Dinner 7pm–12am')],
+    [copy('Mardi', 'Tuesday'), copy('Grillades & cocktails', 'Grill & cocktails'), copy('Les braises, la carte et une ambiance détendue.', 'Embers, the menu and a relaxed mood.'), copy('Midi 12h–16h · Soir 19h–00h', 'Lunch 12–4pm · Dinner 7pm–12am')],
+    [copy('Mercredi', 'Wednesday'), copy('Dîner & cocktails', 'Dinner & cocktails'), copy('Une soirée feutrée pour prendre le temps.', 'An intimate evening made for taking your time.'), copy('Midi 12h–16h · Soir 19h–00h', 'Lunch 12–4pm · Dinner 7pm–12am')],
+    [copy('Jeudi', 'Thursday'), copy('Live music au bar central', 'Live music at the central bar'), copy('Voix live, cocktails et lumière tamisée.', 'Live vocals, cocktails and low light.'), copy('Midi 12h–16h · Soir 19h–01h', 'Lunch 12–4pm · Dinner 7pm–1am')],
+    [copy('Vendredi', 'Friday'), copy('DJ résident en terrasse', 'Resident DJ on the terrace'), copy('Le week-end commence au rythme de Dakar.', 'The weekend starts to the rhythm of Dakar.'), copy('Midi 12h–17h · Soir 19h–02h30', 'Lunch 12–5pm · Dinner 7pm–2:30am')],
+    [copy('Samedi', 'Saturday'), copy('Saturday Night', 'Saturday Night'), copy('Notre nuit iconique. Réservation conseillée.', 'Our iconic night. Booking recommended.'), copy('Midi 12h–17h · Soir 19h–03h', 'Lunch 12–5pm · Dinner 7pm–3am')],
+    [copy('Dimanche', 'Sunday'), copy('Sunday chill', 'Sunday chill'), copy('Grillades, sons doux et dernière soirée de la semaine.', 'Grill, mellow sounds and one last night out.'), copy('Midi 12h–17h · Soir 19h–00h', 'Lunch 12–5pm · Dinner 7pm–12am')],
   ]
   const { lang } = useLanguage()
   return (
     <>
       <PageHero eyebrow={copy('Le programme', 'The programme')} title={copy('Chaque soir a son ambiance.', 'Every night has its own mood.')} subtitle={copy('Du live, des DJ sets et toujours le feu en cuisine.', 'Live music, DJ sets and fire in the kitchen, always.')} image={images.terrace} />
       <section className="section container">
-        <SectionTitle eyebrow={<T>{copy('Du mercredi au dimanche', 'Wednesday to Sunday')}</T>} title={<><T>{copy('Votre semaine au ', 'Your week at ')}</T><em>Seven</em></>} />
+        <SectionTitle eyebrow={<T>{copy('Du lundi au dimanche', 'Monday to Sunday')}</T>} title={<><T>{copy('Votre semaine au ', 'Your week at ')}</T><em>Seven</em></>} />
         <div className="schedule-list">
-          {schedule.map(([day, title, text], i) => (
+          {schedule.map(([day, title, text, hours], i) => (
             <article key={day[lang]} className="schedule-card">
-              <span className="schedule-number">0{i + 1}</span><h3>{day[lang]}</h3><div><h4>{title[lang]}</h4><p>{text[lang]}</p></div>
+              <span className="schedule-number">0{i + 1}</span><h3>{day[lang]}</h3><div><h4>{title[lang]}</h4><p>{text[lang]}</p><p style={{ color: 'var(--gold)', opacity: .85 }}>{hours[lang]}</p></div>
               <Button to="/reserver" variant="dark"><T>{copy('Réserver pour ce soir', 'Book for tonight')}</T></Button>
             </article>
           ))}
@@ -330,8 +332,8 @@ export function ReservePage() {
   const [place, setPlace] = useState<'Salle' | 'Terrasse'>('Salle')
   const [closed, setClosed] = useState(false)
   const [summary, setSummary] = useState({ people: '', date: '', time: '' })
-  const times = useMemo(() => Array.from({ length: 16 }, (_, i) => {
-    const minutes = 18 * 60 + i * 30
+  const times = useMemo(() => Array.from({ length: 18 }, (_, i) => {
+    const minutes = i < 8 ? 12 * 60 + i * 30 : 19 * 60 + (i - 8) * 30
     return `${String(Math.floor(minutes / 60) % 24).padStart(2, '0')}h${String(minutes % 60).padStart(2, '0')}`
   }), [])
   function submit(e: FormEvent<HTMLFormElement>) {
@@ -344,7 +346,7 @@ export function ReservePage() {
     <section className="booking-page">
       <div className="booking-visual" style={{ backgroundImage: `linear-gradient(0deg, rgba(11,10,9,.9), rgba(11,10,9,.1)), url(${images.room})` }}>
         <div><p className="eyebrow"><T>{copy('Votre soirée commence ici', 'Your evening starts here')}</T></p><h1><T>{copy('Réserver une ', 'Book a ')}</T><em>table.</em></h1></div>
-        <div className="booking-info"><p><T>{copy('Mercredi — Dimanche', 'Wednesday — Sunday')}</T><strong>18h00 — 02h00</strong></p><p>Route de Ngor<strong>Almadies, Dakar</strong></p></div>
+        <div className="booking-info"><p><T>{copy('Lundi — Dimanche', 'Monday — Sunday')}</T><strong><T>{copy('Déjeuner dès 12h · Dîner dès 19h', 'Lunch from 12pm · Dinner from 7pm')}</T></strong></p><p>Route de Ngor<strong>Almadies, Dakar</strong></p></div>
       </div>
       <div className="booking-form-wrap">
         {done ? <Confirmation title={copy('Votre table est presque réservée.', 'Your table is almost booked.')} text={copy(`Table pour ${summary.people} personne(s) le ${summary.date} à ${summary.time} — confirmation par WhatsApp.`, `Table for ${summary.people} guest(s) on ${summary.date} at ${summary.time} — confirmation via WhatsApp.`)} /> : (
