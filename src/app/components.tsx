@@ -165,7 +165,7 @@ function Footer() {
         </div>
         <div>
           <p className="footer-label"><T>{copy('Horaires', 'Opening hours')}</T></p>
-          <p><Clock3 size={16} /><T>{copy('Lundi — Dimanche', 'Monday — Sunday')}</T><br /><span>12h00 — 02h00</span></p>
+          <p><Clock3 size={16} /><T>{copy('Lundi — Dimanche', 'Monday — Sunday')}</T><br /><span><T>{copy('Midi dès 12h · Soir dès 19h', 'Lunch from 12pm · Dinner from 7pm')}</T></span></p>
         </div>
         <div>
           <p className="footer-label"><T>{copy('Nous trouver', 'Find us')}</T></p>
@@ -177,7 +177,7 @@ function Footer() {
         <div>
           <p className="footer-label"><T>{copy('Suivez la flamme', 'Follow the flame')}</T></p>
           <div className="socials">
-            <a href="https://www.instagram.com/sevensevendakar/"target="_blank"rel="noopener noreferrer"aria-label="Instagram"><Camera /></a>
+            <a href="https://instagram.com" aria-label="Instagram"><Camera /></a>
             <a href="https://wa.me/" aria-label="WhatsApp"><MessageCircle /></a>
           </div>
         </div>
