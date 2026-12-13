@@ -406,16 +406,16 @@ export function PrivatePage() {
   const [done, setDone] = useState(false)
   const { lang } = useLanguage()
   const formats = [
-    { name: copy('Anniversaire', 'Birthday'), text: copy('Une table, un espace ou tout le restaurant pour célébrer en grand.', 'A table, a dedicated space or the entire restaurant to celebrate in style.'), image: images.birthday },
-    { name: copy("Soirée d'entreprise", 'Corporate evening'), text: copy('Recevez vos équipes et partenaires dans un cadre qui marque les esprits.', 'Host teams and partners in a setting they will remember.'), image: images.business },
-    { name: copy('Lancement & événement privé', 'Launch & private event'), text: copy('Une scénographie sur mesure pour une expérience à votre image.', 'A bespoke setting for an experience shaped around you.'), image: images.launch },
+    { name: copy('Anniversaire', 'Birthday'), text: copy('Une table, un espace ou tout le restaurant pour célébrer en grand.', 'A table, a dedicated space or the entire restaurant to celebrate in style.'), image: '/images/experience-8.jpg', pos: '50% 40%' },
+    { name: copy("Soirée d'entreprise", 'Corporate evening'), text: copy('Recevez vos équipes et partenaires dans un cadre qui marque les esprits.', 'Host teams and partners in a setting they will remember.'), image: '/images/experience-7.jpg', pos: '50% 60%' },
+    { name: copy('Lancement & événement privé', 'Launch & private event'), text: copy('Une scénographie sur mesure pour une expérience à votre image.', 'A bespoke setting for an experience shaped around you.'), image: '/images/experience-3.jpg', pos: '35% 30%' },
   ]
   return (
     <>
       <PageHero eyebrow={copy('Événements sur mesure', 'Bespoke events')} title={copy('Privatisez le Seven Seven.', 'Make Seven Seven yours.')} subtitle={copy("Anniversaires, soirées d'entreprise, lancements : on s'occupe de tout.", 'Birthdays, corporate evenings, launches: we take care of everything.')} image={images.birthday} />
       <section className="section container">
         <SectionTitle eyebrow={<T>{copy('Pour chaque occasion', 'For every occasion')}</T>} title={<><T>{copy('Votre événement, ', 'Your event, ')}</T><em><T>{copy('autrement.', 'reimagined.')}</T></em></>} />
-        <div className="private-grid">{formats.map(({ name, text, image }) => <article className="private-card" key={name[lang]}><img src={image} alt="" /><div><h3>{name[lang]}</h3><p>{text[lang]}</p></div></article>)}</div>
+        <div className="private-grid">{formats.map(({ name, text, image, pos }) => <article className="private-card" key={name[lang]}><img src={image} alt={name[lang]} style={{ objectPosition: pos }} /><div><h3>{name[lang]}</h3><p>{text[lang]}</p></div></article>)}</div>
       </section>
       <section className="offers-section">
         <div className="container offers-layout">
